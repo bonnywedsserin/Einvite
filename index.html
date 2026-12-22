@@ -144,6 +144,30 @@ article h1 > span {
   transform: scale(1.20);
   transform-origin: center;
 }
+
+/* Frame and outer text adjustments */
+main {
+  position:relative;
+  --corner-size:1.10;
+  --verse-shift:-1.55cqw;
+  --closing-shift:1.45cqw;
+}
+blockquote {position:relative; top:var(--verse-shift)}
+footer {position:relative; top:var(--closing-shift)}
+.frame {display:block; overflow:hidden; pointer-events:none}
+.frame, .frame i {
+  position:absolute; inset:0;
+  background-image:inherit;
+  background-size:100% 100%;
+  background-repeat:no-repeat;
+}
+.frame i { transform:scale(var(--corner-size)) }
+.frame i:nth-child(1) {transform-origin:1.7% 1.7%; clip-path:inset(0 75% 86% 0)}
+.frame i:nth-child(2) {transform-origin:98.3% 1.7%; clip-path:inset(0 0 86% 75%)}
+.frame i:nth-child(3) {transform-origin:1.7% 98.3%; clip-path:inset(86% 75% 0 0)}
+.frame i:nth-child(4) {transform-origin:98.3% 98.3%; clip-path:inset(86% 0 0 75%)}
+.frame i:nth-child(5) {transform:translateY(.10%) scaleY(-1); clip-path:inset(.15% 40% 95% 40%)}
+article {position:relative}
 </style>
 <script>
 if (/\bAndroid\b/i.test(navigator.userAgent) && !/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
@@ -174,6 +198,7 @@ blockquote, .prayer {transform:scaleX(.93)}
 </head>
 <body>
   <main aria-labelledby="couple">
+    <div hidden class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <article>
       <blockquote>“I have found the one whom my soul loves”
         <cite>Song of Solomon 3:4</cite>
