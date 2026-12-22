@@ -173,6 +173,11 @@ article {position:relative}
 if (/\bAndroid\b/i.test(navigator.userAgent) && !/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
   const androidStyle = document.createElement('style');
   androidStyle.textContent = `
+  /* Android date spacing correction */
+.details .day {
+  position: relative;
+  top: -0.20em;
+}
 html { -webkit-text-size-adjust:100%; text-size-adjust:100% }
 body, h1 span {font-family:CardBask,serif}
 article {
@@ -205,7 +210,7 @@ blockquote, .prayer {transform:scaleX(.93)}
       </blockquote>
       <p class="intro">TOGETHER WITH OUR PARENTS WE,</p>
       <h1 id="couple">Serin Sebastian </h1>
-      <p class="family"><strong>Mr. V.V. Sebastian &amp; Mrs. Mary Sebastian</strong>
+      <p class="family"><strong>D/o&nbsp;Mr. V.V. Sebastian &amp; Mrs. Mary Sebastian</strong>
         Valiyapadathu House, Kalamassery, Ernakulam</p>
         <h1 id="couple"><span>&amp;</span> Bonny Tom Mathew</h1>
       <p class="family"><strong>S/o&nbsp;Mr. Mathew V.T. &amp; Mrs. Gigimol Thomas</strong>
